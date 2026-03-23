@@ -41,3 +41,8 @@ A full custom PHP MVC version of the Student Course Hub assignment.
 
 ## Important
 This version uses Apache `.htaccess` routing. If URL rewriting is disabled on your setup, open the project through the folder root in XAMPP with Apache enabled.
+
+## Recent Improvements
+- Added programme images
+- Improved UI design
+- Enhanced user experience
