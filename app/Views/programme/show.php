@@ -1,4 +1,7 @@
 <!-- Improved UI layout for programme details -->
+<p>Please enter your details carefully. All fields are required.</p>
+
+
 
 <div class="row g-4">
     <div class="col-lg-8">
