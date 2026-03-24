@@ -1,68 +1,66 @@
 <!-- Improved UI layout for programme details -->
 <p>Please enter your details carefully. All fields are required.</p>
 
-
-
 <div class="row g-4">
     <div class="col-lg-8">
-        <div class="card border-0 shadow-sm">
-            <?php if (!empty($programme['Image'])): ?>
-                <img src="<?= e($programme['Image']) ?>" class="programme-img rounded-top" alt="<?= e($programme['ImageAlt'] ?: $programme['ProgrammeName']) ?>">
-            <?php endif; ?>
-            <div class="card-body">
-                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-                    <h1 class="h2 mb-0"><?= e($programme['ProgrammeName']) ?></h1>
-                    <span class="badge text-bg-primary"><?= e($programme['LevelName']) ?></span>
-                </div>
-                <p><?= nl2br(e($programme['Description'])) ?></p>
+        <?php if (!empty($programme['Image'])): ?>
+            <img src="/student_course_hub_mvc/<?= e($programme['Image']) ?>" class="programme-img rounded-top" alt="<?= e($programme['ImageAlt'] ?: $programme['ProgrammeName']) ?>">
+        <?php endif; ?>
 
-                <h2 class="h4 mt-4">Programme leader</h2>
-                <div class="p-3 bg-light rounded-3">
-                    <p class="mb-1 fw-semibold"><?= e($programme['ProgrammeLeaderName']) ?></p>
-                    <p class="mb-1 text-muted">
-                        <?= e($programme['JobTitle'] ?: 'Programme Leader') ?>
-                        <?php if (!empty($programme['Department'])): ?>
-                            · <?= e($programme['Department']) ?>
-                        <?php endif; ?>
-                    </p>
-                    <?php if (!empty($programme['Bio'])): ?>
-                        <p class="mb-0"><?= e($programme['Bio']) ?></p>
+        <div class="card-body">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <h1 class="h2 mb-0"><?= e($programme['ProgrammeName']) ?></h1>
+                <span class="badge text-bg-primary"><?= e($programme['LevelName']) ?></span>
+            </div>
+
+            <p><?= nl2br(e($programme['Description'])) ?></p>
+
+            <h2 class="h4 mt-4">Programme leader</h2>
+            <div class="p-3 bg-light rounded-3">
+                <p class="mb-1 fw-semibold"><?= e($programme['ProgrammeLeaderName']) ?></p>
+                <p class="mb-1 text-muted">
+                    <?= e($programme['JobTitle'] ?: 'Programme Leader') ?>
+                    <?php if (!empty($programme['Department'])): ?>
+                        · <?= e($programme['Department']) ?>
                     <?php endif; ?>
-                </div>
+                </p>
+                <?php if (!empty($programme['Bio'])): ?>
+                    <p class="mb-0"><?= e($programme['Bio']) ?></p>
+                <?php endif; ?>
+            </div>
 
-                <h2 class="h4 mt-4">Modules by year</h2>
-                <?php foreach ($modulesByYear as $year => $items): ?>
-                    <section class="mb-4" aria-labelledby="year-<?= (int) $year ?>">
-                        <h3 id="year-<?= (int) $year ?>" class="h5 mb-3">
-                            <span class="badge text-bg-dark year-badge">Year <?= (int) $year ?></span>
-                        </h3>
-                        <div class="row g-3">
-                            <?php foreach ($items as $module): ?>
-                                <div class="col-md-6">
-                                    <div class="card h-100 border-0 shadow-sm">
-                                        <?php if (!empty($module['Image'])): ?>
-                                            <img src="<?= e($module['Image']) ?>" class="module-img rounded-top" alt="<?= e($module['ImageAlt'] ?: $module['ModuleName']) ?>">
-                                        <?php endif; ?>
-                                        <div class="card-body">
-                                            <h4 class="h6"><?= e($module['ModuleName']) ?></h4>
-                                            <p class="small text-muted mb-2">
-                                                Module leader: <?= e($module['ModuleLeaderName']) ?>
-                                                <?php if (!empty($module['ModuleLeaderTitle'])): ?>
-                                                    · <?= e($module['ModuleLeaderTitle']) ?>
-                                                <?php endif; ?>
-                                            </p>
-                                            <p class="small"><?= e($module['Description']) ?></p>
-                                            <?php if ((int) $module['SharedProgrammeCount'] > 1): ?>
-                                                <span class="badge text-bg-info">Shared by <?= (int) $module['SharedProgrammeCount'] ?> programme(s)</span>
+            <h2 class="h4 mt-4">Modules by year</h2>
+            <?php foreach ($modulesByYear as $year => $items): ?>
+                <section class="mb-4" aria-labelledby="year-<?= (int) $year ?>">
+                    <h3 id="year-<?= (int) $year ?>" class="h5 mb-3">
+                        <span class="badge text-bg-dark year-badge">Year <?= (int) $year ?></span>
+                    </h3>
+                    <div class="row g-3">
+                        <?php foreach ($items as $module): ?>
+                            <div class="col-md-6">
+                                <div class="card h-100 border-0 shadow-sm">
+                                    <?php if (!empty($module['Image'])): ?>
+                                        <img src="/student_course_hub_mvc/<?= e($module['Image']) ?>" class="module-img rounded-top" alt="<?= e($module['ImageAlt'] ?: $module['ModuleName']) ?>">
+                                    <?php endif; ?>
+                                    <div class="card-body">
+                                        <h4 class="h6"><?= e($module['ModuleName']) ?></h4>
+                                        <p class="small text-muted mb-2">
+                                            Module leader: <?= e($module['ModuleLeaderName']) ?>
+                                            <?php if (!empty($module['ModuleLeaderTitle'])): ?>
+                                                · <?= e($module['ModuleLeaderTitle']) ?>
                                             <?php endif; ?>
-                                        </div>
+                                        </p>
+                                        <p class="small"><?= e($module['Description']) ?></p>
+                                        <?php if ((int) $module['SharedProgrammeCount'] > 1): ?>
+                                            <span class="badge text-bg-info">Shared by <?= (int) $module['SharedProgrammeCount'] ?> programme(s)</span>
+                                        <?php endif; ?>
                                     </div>
                                 </div>
-                            <?php endforeach; ?>
-                        </div>
-                    </section>
-                <?php endforeach; ?>
-            </div>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                </section>
+            <?php endforeach; ?>
         </div>
     </div>
 
